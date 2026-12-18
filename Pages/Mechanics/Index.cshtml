@@ -1,0 +1,33 @@
+﻿@page
+@model StudentRecords.Pages.Mechanics.IndexModel
+@{
+    ViewData["Title"] = "Механіки";
+}
+
+<div class="container">
+    <h1 class="sto-page-title mb-4">Механіки (записів: @Model.Mechanics.Count)</h1>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ПІБ механіка</th>
+                    <th>Кваліфікація</th>
+                    <th>Телефон</th>
+                    <th class="text-end">Кількість ремонтів</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model.Mechanics)
+                {
+                    <tr>
+                        <td>@m.FullName</td>
+                        <td>@m.Qualification</td>
+                        <td>@(m.Phone ?? "—")</td>
+                        <td class="text-end">@m.RepairsCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

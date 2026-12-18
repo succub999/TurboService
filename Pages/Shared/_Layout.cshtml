@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — АвтоСТО «ТурбоСервіс»</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark sto-navbar mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index">АвтоСТО «ТурбоСервіс»</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#stoNav"
+                        aria-controls="stoNav" aria-expanded="false" aria-label="Перемкнути навігацію">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="stoNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Index">Ремонти</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#mechanics-section">Майстри</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about-section">Про нас</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacts-section">Контакти</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="pb-5"
+        <div class="container">
+            @if (TempData["SuccessMessage"] is string successMsg)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @successMsg
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] is string errorMsg)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @errorMsg
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+                </div>
+            }
+        </div>   @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted py-3 bg-light">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>АвтоСТО «ТурбоСервіс» — облік ремонтних робіт</span>
+            <span>&copy; @DateTime.Now.Year Усі права захищено</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

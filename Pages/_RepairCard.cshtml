@@ -1,0 +1,21 @@
+﻿@model StudentRecords.Models.Repair
+
+<div class="card sto-card h-100">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h5 class="card-title mb-0">@Model.PlateNumber</h5>
+            @if (Model.IsDone)
+            {
+                <span class="badge bg-success">Виконано</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">У роботі</span>
+            }
+        </div>
+        <p class="mb-1"><strong>Механік ID:</strong> @Model.MechanicId</p>
+        <p class="mb-1"><strong>Вид робіт:</strong> @Model.WorkType</p>
+        <p class="mb-1"><strong>Дата:</strong> @Model.RepairDate.ToString("dd.MM.yyyy")</p>
+        <p class="mb-0"><strong>Вартість:</strong> @Model.Cost.ToString("N2") грн</p>
+    </div>
+</div>

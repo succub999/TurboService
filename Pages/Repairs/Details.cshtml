@@ -1,0 +1,44 @@
+﻿@page "{id:int}"
+@model StudentRecords.Pages.Repairs.DetailsModel
+@{
+    ViewData["Title"] = "Деталі ремонту";
+}
+
+<h1 class="h3 mb-3">Деталі ремонту</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.PlateNumber)</dt>
+    <dd class="col-sm-9">@Model.Repair.PlateNumber</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.Mechanic)</dt>
+    <dd class="col-sm-9">@Model.Repair.Mechanic?.FullName</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.WorkType)</dt>
+    <dd class="col-sm-9">@Model.Repair.WorkType</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.RepairDate)</dt>
+    <dd class="col-sm-9">@Model.Repair.RepairDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.Cost)</dt>
+    <dd class="col-sm-9">@string.Format("{0:N2} грн", Model.Repair.Cost)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.IsDone)</dt>
+    <dd class="col-sm-9">
+        @if (Model.Repair.IsDone)
+        {
+            <span class="badge bg-success">Виконано</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary">У роботі</span>
+        }
+    </dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Repair.Notes)</dt>
+    <dd class="col-sm-9">@(Model.Repair.Notes ?? "—")</dd>
+</dl>
+
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Repair.Id" class="btn btn-primary">Редагувати</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад до списку</a>
+</div>

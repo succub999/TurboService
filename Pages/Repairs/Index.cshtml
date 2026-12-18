@@ -1,0 +1,78 @@
+﻿@page
+@model StudentRecords.Pages.Repairs.IndexModel
+@{
+    ViewData["Title"] = "Ремонти";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Ремонти</h1>
+    <a asp-page="./Create" class="btn btn-success">Додати ремонт</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="SearchTerm" value="@Model.SearchTerm"
+               class="form-control" placeholder="Пошук за держномером (напр. BK2045)" />
+    </div>
+
+    <div class="col-md-4">
+        <select name="WorkTypeFilter" class="form-select">
+            <option value="">Усі види робіт</option>
+            @foreach (var work in Model.WorkTypeOptions)
+            {
+                <option value="@work" selected="@(work == Model.WorkTypeFilter)">@work</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <select name="SortBy" class="form-select">
+            <option value="" selected="@(string.IsNullOrEmpty(Model.SortBy))">За замовчуванням</option>
+            <option value="date_desc" selected="@(Model.SortBy == "date_desc")">Дата: новіші</option>
+            <option value="date_asc" selected="@(Model.SortBy == "date_asc")">Дата: старіші</option>
+            <option value="cost_desc" selected="@(Model.SortBy == "cost_desc")">Вартість: спадання</option>
+            <option value="cost_asc" selected="@(Model.SortBy == "cost_asc")">Вартість: зростання</option>
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex gap-1">
+        <button type="submit" class="btn btn-primary w-100">Знайти</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Скинути</a>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Держномер</th>
+            <th>Механік</th>
+            <th>Вид робіт</th>
+            <th>Дата</th>
+            <th>Вартість</th>
+            <th>Статус</th>
+            <th>Примітка</th>
+            <th class="text-end">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Repairs)
+        {
+            <tr>
+                <td>@item.PlateNumber</td>
+                <td>@item.Mechanic?.FullName</td>
+                <td>@item.WorkType</td>
+                <td>@item.RepairDate.ToString("dd.MM.yyyy")</td>
+                <td>@item.Cost.ToString("0.00")</td>
+                <td>@(item.IsDone ? "Виконано" : "В роботі")</td>
+                <td>@item.Notes</td>
+                <td class="text-end text-nowrap">
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Редагувати</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" class="d-inline"
+                          onsubmit="return confirm('Видалити цей запис ремонту?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
